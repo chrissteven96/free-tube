@@ -1,8 +1,13 @@
 {
   "name": "freetubebychristotech",
   "productName": "FreeTubebyChristoTech",
-  "version": "1.0.0",
-  "description": "My Electron application description",
+  "version": "1.1.0",
+  "description": "Descargador de video y audio para YouTube y mas de 1000 sitios, impulsado por yt-dlp.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chrissteven96/free-tube.git"
+  },
+  "homepage": "https://github.com/chrissteven96/free-tube",
   "main": ".vite/build/main.js",
   "scripts": {
     "start": "electron-forge start",
@@ -11,7 +16,12 @@
     "publish": "electron-forge publish",
     "lint": "echo \"No linting configured\""
   },
-  "keywords": [],
+  "keywords": [
+    "youtube",
+    "downloader",
+    "electron",
+    "yt-dlp"
+  ],
   "author": {
     "name": "chrissteven96",
     "email": "christogram96s@gmail.com"
@@ -26,6 +36,7 @@
     "@electron-forge/plugin-auto-unpack-natives": "^7.9.0",
     "@electron-forge/plugin-fuses": "^7.9.0",
     "@electron-forge/plugin-vite": "^7.9.0",
+    "@electron-forge/publisher-github": "^7.11.2",
     "@electron/fuses": "^1.8.0",
     "electron": "38.1.0",
     "vite": "^5.4.20"
@@ -35,6 +46,7 @@
     "electron-squirrel-startup": "^1.0.1",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "react-icons": "^5.5.0"
+    "react-icons": "^5.5.0",
+    "update-electron-app": "^3.3.0"
   }
 }

@@ -6,6 +6,14 @@ module.exports = {
     asar: true,
     // Icon base path (without extension). Forge usará assets/icon.ico en Windows
     icon: 'assets/icon',
+    // Copia los binarios y los assets fuera del asar para poder ejecutarlos/leerlos.
+    // En el app empaquetado quedan en process.resourcesPath.
+    extraResource: [
+      'yt-dlp.exe',
+      'ffmpeg.exe',
+      'ffprobe.exe',
+      'assets',
+    ],
   },
   rebuildConfig: {},
   makers: [
@@ -24,6 +32,21 @@ module.exports = {
     {
       name: '@electron-forge/maker-rpm',
       config: {},
+    },
+  ],
+  publishers: [
+    {
+      name: '@electron-forge/publisher-github',
+      config: {
+        repository: {
+          owner: 'chrissteven96',
+          name: 'free-tube',
+        },
+        // Deja el release como borrador para revisarlo antes de publicarlo.
+        // update.electronjs.org ignora los borradores hasta que lo publiques.
+        draft: true,
+        prerelease: false,
+      },
     },
   ],
   plugins: [

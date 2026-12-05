@@ -87,6 +87,14 @@ typings/
 
 # Vite
 .vite/
+vite.*.timestamp-*.mjs
+
+# Binarios locales: se incluyen al empaquetar, pero no se suben a Git
+# (GitHub rechaza archivos de más de 100 MB)
+/ffmpeg.exe
+/ffprobe.exe
+/ffplay.exe
+/yt-dlp.exe
 
 # Electron-Forge
 out/
