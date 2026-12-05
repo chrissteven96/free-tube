@@ -3,7 +3,7 @@
   <h1>📺 freeTube</h1>
   <p><b>Aplicación de escritorio moderna, rápida y ligera para la gestión y descarga de contenido de video y audio.</b></p>
 
-  [![GitHub release](https://img.shields.io/github/v/release/chrissteven96/free-tube?style=for-the-badge&color=blue)](https://github.com/chrissteven96/free-tube/releases/tag/v1.0.0)
+  [![GitHub release](https://img.shields.io/github/v/release/chrissteven96/free-tube?style=for-the-badge&color=blue)](https://github.com/chrissteven96/free-tube/releases/latest)
   [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
   [![Electron](https://img.shields.io/badge/Electron-4B8BBE?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org/)
   [![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
@@ -11,7 +11,7 @@
 
   <br />
 
-  <a href="https://github.com/chrissteven96/free-tube/releases/tag/v1.0.0">
+  <a href="https://github.com/chrissteven96/free-tube/releases/latest">
     <img src="https://img.shields.io/badge/⬇️_DESCARGAR_PARA_WINDOWS-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Descargar para Windows" height="40"/>
   </a>
 
@@ -30,6 +30,9 @@
 ## ✨ Características Principales
 
 - ⚡ **Descargas Rápidas:** Optimizado para procesar descargas de video y extracción de audio en alta calidad.
+- 🌐 **Más de 1000 sitios:** YouTube, TikTok, Facebook, Instagram, X/Twitter, Vimeo y muchos más gracias a yt-dlp.
+- 🎬 **MP4 compatible:** perfil H.264 + AAC pensado para radios y Android antiguos.
+- 🔄 **Autoactualizaciones:** la app y yt-dlp se mantienen al día automáticamente.
 - 🎨 **Interfaz Moderna e Intuitiva:** Desarrollado con React y Electron para ofrecer una experiencia fluida y reactiva.
 - 🖥️ **Multiplataforma:** Construido sobre Electron Framework para ejecución nativa en escritorio.
 - 🎵 **Soporte de Formatos:** Descarga fácil de contenido multimedia en múltiples formatos.
@@ -39,10 +42,12 @@
 
 ## 🚀 Instalación y Uso
 
-1. Ve a la sección de **[Releases](https://github.com/chrissteven96/free-tube/releases/tag/v1.0.0)**.
-2. Descarga el archivo ejecutable `freeTube-by-ChristoTech.exe`.
-3. Ejecuta el instalador y abre la aplicación.
-4. ¡Pega la URL de tu video o audio preferido y comienza la descarga!
+1. Ve a la sección de **[Releases](https://github.com/chrissteven96/free-tube/releases/latest)**.
+2. Descarga el instalador `FreeTubebyChristoTech-<versión> Setup.exe`.
+3. Ejecútalo. Si Windows muestra SmartScreen, elige **Más información → Ejecutar de todas formas** (la app todavía no tiene firma de código).
+4. Abre la app, pega el enlace y descarga.
+
+> **Importante:** si tenías la versión antigua instalada con Inno Setup, desinstálala primero. A partir de la versión **1.1.0** la app se actualiza automáticamente desde GitHub Releases.
 
 ---
 
@@ -57,23 +62,49 @@
 
 ## 💻 Desarrollo Local
 
-Si deseas clonar el proyecto y ejecutarlo localmente en tu entorno de desarrollo:
+Clona el proyecto e instala las dependencias:
 
 ```bash
-# 1. Clonar el repositorio
-git clone [https://github.com/chrissteven96/free-tube.git](https://github.com/chrissteven96/free-tube.git)
-
-# 2. Entrar al directorio
+git clone https://github.com/chrissteven96/free-tube.git
 cd free-tube
-
-# 3. Instalar dependencias
 npm install
+```
 
-# 4. Iniciar la aplicación en modo desarrollo
-npx electron-forge start
+Los binarios `ffmpeg.exe`, `ffprobe.exe` y `yt-dlp.exe` **no se suben a Git** porque superan el límite de 100 MB de GitHub. Colócalos en la raíz del proyecto antes de arrancar:
 
-# 4. Iniciar la aplicación en modo desarrollo
-npx electron-forge start
+```text
+free-tube/
+├── ffmpeg.exe
+├── ffprobe.exe
+├── yt-dlp.exe
+└── ...
+```
 
-# 5. Compilar el Descargador
+Inicia la app en modo desarrollo:
+
+```bash
 npm start
+```
+
+### Compilar el instalador
+
+```bash
+npm run make
+```
+
+El instalador queda en:
+
+```text
+out/make/squirrel.windows/x64/FreeTubebyChristoTech-<versión> Setup.exe
+```
+
+### Publicar una versión nueva
+
+Desde PowerShell:
+
+```powershell
+$env:GITHUB_TOKEN = "TU_TOKEN_DE_GITHUB"
+npm run publish
+```
+
+Luego entra a **GitHub → Releases**, revisa el borrador y pulsa **Publish release**.
